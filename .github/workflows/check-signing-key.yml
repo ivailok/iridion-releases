@@ -1,0 +1,25 @@
+name: Check signing key
+
+# Manual button (Actions → Check signing key → Run workflow): confirms the
+# DEFINITIONS_SIGNING_KEY secret is set, is an Ed25519 key, and matches the public key Iridion
+# trusts, and that the published signatures are valid. Changes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the signing key
+        env:
+          DEFINITIONS_SIGNING_KEY: ${{ secrets.DEFINITIONS_SIGNING_KEY }}
+        run: node scripts/check-signing-key.mjs

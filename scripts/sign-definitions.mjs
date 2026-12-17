@@ -39,7 +39,12 @@ if (previous !== undefined && previous !== '' && !(bundle.version > Number(previ
 }
 
 const pem = keyText.includes('\\n') ? keyText.replace(/\\n/g, '\n') : keyText;
-const key = createPrivateKey(pem);
+let key;
+try {
+  key = createPrivateKey(pem);
+} catch {
+  fail('DEFINITIONS_SIGNING_KEY is not a readable private key (paste the whole .pem file)');
+}
 if (key.asymmetricKeyType !== 'ed25519') fail('the signing key is not an Ed25519 private key');
 const signature = sign(null, raw, key);
 const publicKey = createPublicKey(readFileSync('definitions-public-key.pem', 'utf8'));

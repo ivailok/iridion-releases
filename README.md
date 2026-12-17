@@ -24,5 +24,9 @@ else is discarded and the current definitions are kept.
 3. The **Sign definitions** workflow checks the file, signs it with the `DEFINITIONS_SIGNING_KEY`
    secret, and commits `bg.json.sig`. Installed copies pick it up within a day.
 
+To check the secret at any time, run **Actions → Check signing key → Run workflow**. It confirms the
+key is set, is an Ed25519 key, and matches `definitions-public-key.pem` (the key Iridion trusts), and
+that the published signatures are valid. It changes nothing and never prints the key.
+
 Never commit the private key. It lives in the maintainer's password manager and in the
 `DEFINITIONS_SIGNING_KEY` Actions secret of this repository.
