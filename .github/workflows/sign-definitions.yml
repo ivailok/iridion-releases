@@ -1,11 +1,11 @@
 name: Sign definitions
 
-# A change to definitions/<market>.json on main is checked and signed with the
+# A change to definitions/<market>.json on master is checked and signed with the
 # DEFINITIONS_SIGNING_KEY secret; the .sig file is committed next to it. Installed copies of
 # Iridion download both once a day and apply the file only if the signature is valid.
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths: ['definitions/*.json']
   workflow_dispatch:
 

@@ -20,7 +20,7 @@ else is discarded and the current definitions are kept.
 
 1. In the Iridion repository, update `resources/definitions/bg.json`, raise `version`, save fixture
    pages for the changed shops, and run `npm run definitions:verify -- resources/definitions/bg.json --unsigned`.
-2. Copy the file to `definitions/bg.json` here and push to `main`.
+2. Copy the file to `definitions/bg.json` here and push to `master`.
 3. The **Sign definitions** workflow checks the file, signs it with the `DEFINITIONS_SIGNING_KEY`
    secret, and commits `bg.json.sig`. Installed copies pick it up within a day.
 
