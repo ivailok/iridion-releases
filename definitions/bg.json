@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "market": { "code": "BG", "name": "Bulgaria", "currency": "EUR" },
+  "version": 1,
+  "publishedAt": "2026-11-05T00:00:00Z",
+  "modelModifierTokens": ["ti", "super", "xt", "xtx", "gre", "d"],
+  "categoryExcludeKeywords": {
+    "cpu": [
+      "компютър",
+      "компютърна",
+      "настолен",
+      "настолна",
+      "лаптоп",
+      "laptop",
+      "ноутбук",
+      "notebook",
+      "система",
+      "конфигурация",
+      "workstation",
+      "pc",
+      "дънна платка",
+      "motherboard",
+      "комплект",
+      "bundle",
+      "охладител за процесор"
+    ],
+    "gpu": [
+      "компютър",
+      "компютърна",
+      "настолен",
+      "настолна",
+      "лаптоп",
+      "laptop",
+      "ноутбук",
+      "notebook",
+      "система",
+      "конфигурация",
+      "workstation",
+      "pc",
+      "ryzen",
+      "core i",
+      "core ultra",
+      "intel core",
+      "дънна платка"
+    ],
+    "motherboard": [
+      "компютър",
+      "компютърна",
+      "настолен",
+      "лаптоп",
+      "laptop",
+      "система",
+      "конфигурация",
+      "pc",
+      "комплект",
+      "bundle"
+    ],
+    "memory": [
+      "компютър",
+      "компютърна",
+      "настолен",
+      "лаптоп",
+      "laptop",
+      "ноутбук",
+      "система",
+      "конфигурация",
+      "pc",
+      "sodimm",
+      "so dimm"
+    ],
+    "storage": [
+      "компютър",
+      "компютърна",
+      "настолен",
+      "лаптоп",
+      "laptop",
+      "ноутбук",
+      "система",
+      "конфигурация",
+      "pc",
+      "кутия за",
+      "enclosure",
+      "адаптер",
+      "adapter",
+      "докинг",
+      "docking"
+    ],
+    "psu": [
+      "компютър",
+      "компютърна",
+      "настолен",
+      "лаптоп",
+      "laptop",
+      "система",
+      "конфигурация",
+      "pc",
+      "кутия"
+    ],
+    "case": ["компютър", "компютърна", "настолен", "лаптоп", "laptop", "конфигурация", "pc"],
+    "cooling": ["компютър", "компютърна", "настолен", "лаптоп", "laptop", "конфигурация", "pc"],
+    "monitor": ["компютър", "компютърна", "лаптоп", "laptop", "моноблок", "all in one"]
+  },
+  "aliases": { "western digital": "wd" },
+  "resellers": [
+    {
+      "id": "bg.jar",
+      "name": "JAR Computers",
+      "website": "https://www.jarcomputers.com",
+      "fetch": "http",
+      "minIntervalMs": 3000,
+      "search": {
+        "urlTemplate": "https://www.jarcomputers.com/search?q={query}",
+        "resultSelector": "li.sProduct",
+        "fields": {
+          "url": { "selector": "a.plttl", "attr": "href" },
+          "name": { "selector": "a.plttl", "text": true },
+          "price": { "selector": ".price", "text": true }
+        },
+        "maxResults": 30
+      },
+      "product": {
+        "strategies": ["jsonld"],
+        "notFoundStatus": [404, 410]
+      }
+    },
+    {
+      "id": "bg.desktop",
+      "name": "Desktop.bg",
+      "website": "https://desktop.bg",
+      "fetch": "http",
+      "minIntervalMs": 3000,
+      "search": {
+        "urlTemplate": "https://desktop.bg/search?q={query}",
+        "resultSelector": "ul.products > li",
+        "fields": {
+          "url": { "selector": "article a[title]", "attr": "href" },
+          "name": { "selector": "article a[title]", "attr": "title" }
+        },
+        "maxResults": 30
+      },
+      "product": {
+        "strategies": ["selectors", "microdata", "jsonld", "meta"],
+        "selectors": {
+          "name": { "selector": "h1[itemprop=\"name\"]", "text": true }
+        },
+        "notFoundStatus": [404, 410]
+      }
+    },
+    {
+      "id": "bg.emag",
+      "name": "eMAG",
+      "website": "https://www.emag.bg",
+      "fetch": "http",
+      "minIntervalMs": 3000,
+      "search": {
+        "urlTemplate": "https://www.emag.bg/search/{query}",
+        "resultSelector": ".card-v2",
+        "fields": {
+          "url": { "selector": "a.card-v2-title", "attr": "href" },
+          "name": { "selector": "a.card-v2-title", "text": true },
+          "price": { "selector": ".product-new-price", "text": true }
+        },
+        "maxResults": 60
+      },
+      "product": {
+        "strategies": ["jsonld", "selectors"],
+        "selectors": {
+          "name": { "selector": "h1", "text": true },
+          "price": { "selector": ".product-new-price", "text": true },
+          "availability": { "selector": ".stock-and-genius", "text": true }
+        },
+        "availabilityMap": {
+          "в наличност": "in_stock",
+          "последен продукт": "in_stock",
+          "ограничена наличност": "in_stock",
+          "последни": "in_stock",
+          "изчерпан": "out_of_stock",
+          "няма наличност": "out_of_stock",
+          "предварителна поръчка": "out_of_stock"
+        },
+        "notFoundStatus": [404, 410]
+      }
+    }
+  ]
+}

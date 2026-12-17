@@ -1,0 +1,53 @@
+name: Sign definitions
+
+# A change to definitions/<market>.json on main is checked and signed with the
+# DEFINITIONS_SIGNING_KEY secret; the .sig file is committed next to it. Installed copies of
+# Iridion download both once a day and apply the file only if the signature is valid.
+on:
+  push:
+    branches: [main]
+    paths: ['definitions/*.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sign-definitions
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check and sign every definitions file
+        env:
+          DEFINITIONS_SIGNING_KEY: ${{ secrets.DEFINITIONS_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          for file in definitions/*.json; do
+            # version published before this push (empty for a new file)
+            previous=$(git show "HEAD~1:$file" 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).version)}catch{console.log("")}})' || true)
+            if [ -f "$file.sig" ] && git diff --quiet HEAD~1 -- "$file" 2>/dev/null; then
+              echo "$file unchanged, keeping its signature"
+              continue
+            fi
+            node scripts/sign-definitions.mjs "$file" "$previous"
+          done
+
+      - name: Commit signatures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add definitions/*.json.sig
+          if git diff --cached --quiet; then echo "No signature changes"; exit 0; fi
+          git commit -m "Sign definitions"
+          git push
