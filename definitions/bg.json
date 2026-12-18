@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "market": { "code": "BG", "name": "Bulgaria", "currency": "EUR" },
-  "version": 1,
+  "version": 2,
   "publishedAt": "2026-11-05T00:00:00Z",
   "modelModifierTokens": ["ti", "super", "xt", "xtx", "gre", "d"],
   "categoryExcludeKeywords": {
@@ -142,41 +142,6 @@
         "strategies": ["selectors", "microdata", "jsonld", "meta"],
         "selectors": {
           "name": { "selector": "h1[itemprop=\"name\"]", "text": true }
-        },
-        "notFoundStatus": [404, 410]
-      }
-    },
-    {
-      "id": "bg.emag",
-      "name": "eMAG",
-      "website": "https://www.emag.bg",
-      "fetch": "http",
-      "minIntervalMs": 3000,
-      "search": {
-        "urlTemplate": "https://www.emag.bg/search/{query}",
-        "resultSelector": ".card-v2",
-        "fields": {
-          "url": { "selector": "a.card-v2-title", "attr": "href" },
-          "name": { "selector": "a.card-v2-title", "text": true },
-          "price": { "selector": ".product-new-price", "text": true }
-        },
-        "maxResults": 60
-      },
-      "product": {
-        "strategies": ["jsonld", "selectors"],
-        "selectors": {
-          "name": { "selector": "h1", "text": true },
-          "price": { "selector": ".product-new-price", "text": true },
-          "availability": { "selector": ".stock-and-genius", "text": true }
-        },
-        "availabilityMap": {
-          "в наличност": "in_stock",
-          "последен продукт": "in_stock",
-          "ограничена наличност": "in_stock",
-          "последни": "in_stock",
-          "изчерпан": "out_of_stock",
-          "няма наличност": "out_of_stock",
-          "предварителна поръчка": "out_of_stock"
         },
         "notFoundStatus": [404, 410]
       }
